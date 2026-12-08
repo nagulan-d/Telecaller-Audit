@@ -1,0 +1,25 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+dashboard/node_modules/
+dashboard/dist/
+data/logs/
+data/calls/
+data/uploads/audio/
+data/cache/
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Local call data and generated indexes
+data/*.sqlite3
+data/knowledge_index.json
+data/uploads/knowledge/
+diarization/input/
+sample_data/sample_call.txt

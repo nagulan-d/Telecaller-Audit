@@ -1,0 +1,21 @@
+# Base telecaller_audit dependencies
+-r requirements.txt
+
+# Integrated FastAPI backend
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# Audio Emotion & Voice Analysis (telecaller_audio_analysis)
+scipy>=1.11.0
+soundfile>=0.12.0
+
+# Optional: RAG PDF extraction (rag_ingest)
+# pymupdf>=1.24.0
+
+# Local speaker diarization; cached Community-1 weights can be used without HF_TOKEN.
+pyannote.audio>=4.0.0
+
+# Parakeet Tamil Kili int8 ONNX inference
+numpy>=1.24
+onnxruntime>=1.20.0

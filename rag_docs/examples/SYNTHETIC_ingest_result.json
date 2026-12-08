@@ -1,0 +1,241 @@
+{
+  "document": {
+    "company_id": "COMP001",
+    "document_id": "DOC001",
+    "document_name": "Telecalling Policy (synthetic)",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "source_file": "SYNTHETIC_telecalling_policy.docx",
+    "status": "pending_approval"
+  },
+  "summary": {
+    "blocks": 11,
+    "chunks": 8,
+    "rules": 5,
+    "rules_by_category": {
+      "mandatory": 3,
+      "prohibited": 1,
+      "optional": 1
+    },
+    "page_count": null
+  },
+  "rules": [
+    {
+      "rule_id": "DOC001-R001",
+      "category": "mandatory",
+      "text": "Agent must greet the customer and state the company name.",
+      "section": "1. Opening Procedure",
+      "page": null,
+      "block_index": 1,
+      "document_id": "DOC001",
+      "version": "1.0",
+      "status": "pending_approval",
+      "needs_review": true
+    },
+    {
+      "rule_id": "DOC001-R002",
+      "category": "mandatory",
+      "text": "Agent must ask for the customer's name before discussing a plan.",
+      "section": "1. Opening Procedure",
+      "page": null,
+      "block_index": 2,
+      "document_id": "DOC001",
+      "version": "1.0",
+      "status": "pending_approval",
+      "needs_review": true
+    },
+    {
+      "rule_id": "DOC001-R003",
+      "category": "prohibited",
+      "text": "Agent must not promise any discount that is not in the approved price table.",
+      "section": "2. Pricing",
+      "page": null,
+      "block_index": 7,
+      "document_id": "DOC001",
+      "version": "1.0",
+      "status": "pending_approval",
+      "needs_review": true
+    },
+    {
+      "rule_id": "DOC001-R004",
+      "category": "optional",
+      "text": "Agent may mention the 7-day return policy if the customer asks about returns.",
+      "section": "2. Pricing",
+      "page": null,
+      "block_index": 8,
+      "document_id": "DOC001",
+      "version": "1.0",
+      "status": "pending_approval",
+      "needs_review": true
+    },
+    {
+      "rule_id": "DOC001-R005",
+      "category": "mandatory",
+      "text": "If the customer asks for a refund, the agent must explain the 7-day return policy before taking any action.",
+      "section": "3. Refunds",
+      "page": null,
+      "block_index": 10,
+      "document_id": "DOC001",
+      "version": "1.0",
+      "status": "pending_approval",
+      "needs_review": true
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "DOC001-C0001",
+      "text": "Agent must greet the customer and state the company name.",
+      "context": "Telecalling Policy (synthetic) v1.0 | 1. Opening Procedure",
+      "embedding_input": "Telecalling Policy (synthetic) v1.0 | 1. Opening Procedure\nAgent must greet the customer and state the company name.",
+      "metadata": {
+        "company_id": "COMP001",
+        "document_id": "DOC001",
+        "document_name": "Telecalling Policy (synthetic)",
+        "version": "1.0",
+        "effective_date": "2026-01-01",
+        "section": "1. Opening Procedure",
+        "page": null,
+        "block_index": 1,
+        "category": "mandatory"
+      },
+      "rule_ids": [
+        "DOC001-R001"
+      ]
+    },
+    {
+      "chunk_id": "DOC001-C0002",
+      "text": "Agent must ask for the customer's name before discussing a plan.",
+      "context": "Telecalling Policy (synthetic) v1.0 | 1. Opening Procedure",
+      "embedding_input": "Telecalling Policy (synthetic) v1.0 | 1. Opening Procedure\nAgent must ask for the customer's name before discussing a plan.",
+      "metadata": {
+        "company_id": "COMP001",
+        "document_id": "DOC001",
+        "document_name": "Telecalling Policy (synthetic)",
+        "version": "1.0",
+        "effective_date": "2026-01-01",
+        "section": "1. Opening Procedure",
+        "page": null,
+        "block_index": 2,
+        "category": "mandatory"
+      },
+      "rule_ids": [
+        "DOC001-R002"
+      ]
+    },
+    {
+      "chunk_id": "DOC001-C0003",
+      "text": "Plan | Monthly price",
+      "context": "Telecalling Policy (synthetic) v1.0 | 2. Pricing",
+      "embedding_input": "Telecalling Policy (synthetic) v1.0 | 2. Pricing\nPlan | Monthly price",
+      "metadata": {
+        "company_id": "COMP001",
+        "document_id": "DOC001",
+        "document_name": "Telecalling Policy (synthetic)",
+        "version": "1.0",
+        "effective_date": "2026-01-01",
+        "section": "2. Pricing",
+        "page": null,
+        "block_index": 4,
+        "category": "information"
+      },
+      "rule_ids": []
+    },
+    {
+      "chunk_id": "DOC001-C0004",
+      "text": "PRO-450 | Rs 450",
+      "context": "Telecalling Policy (synthetic) v1.0 | 2. Pricing",
+      "embedding_input": "Telecalling Policy (synthetic) v1.0 | 2. Pricing\nPRO-450 | Rs 450",
+      "metadata": {
+        "company_id": "COMP001",
+        "document_id": "DOC001",
+        "document_name": "Telecalling Policy (synthetic)",
+        "version": "1.0",
+        "effective_date": "2026-01-01",
+        "section": "2. Pricing",
+        "page": null,
+        "block_index": 5,
+        "category": "information"
+      },
+      "rule_ids": []
+    },
+    {
+      "chunk_id": "DOC001-C0005",
+      "text": "PRO-900 | Rs 900",
+      "context": "Telecalling Policy (synthetic) v1.0 | 2. Pricing",
+      "embedding_input": "Telecalling Policy (synthetic) v1.0 | 2. Pricing\nPRO-900 | Rs 900",
+      "metadata": {
+        "company_id": "COMP001",
+        "document_id": "DOC001",
+        "document_name": "Telecalling Policy (synthetic)",
+        "version": "1.0",
+        "effective_date": "2026-01-01",
+        "section": "2. Pricing",
+        "page": null,
+        "block_index": 6,
+        "category": "information"
+      },
+      "rule_ids": []
+    },
+    {
+      "chunk_id": "DOC001-C0006",
+      "text": "Agent must not promise any discount that is not in the approved price table.",
+      "context": "Telecalling Policy (synthetic) v1.0 | 2. Pricing",
+      "embedding_input": "Telecalling Policy (synthetic) v1.0 | 2. Pricing\nAgent must not promise any discount that is not in the approved price table.",
+      "metadata": {
+        "company_id": "COMP001",
+        "document_id": "DOC001",
+        "document_name": "Telecalling Policy (synthetic)",
+        "version": "1.0",
+        "effective_date": "2026-01-01",
+        "section": "2. Pricing",
+        "page": null,
+        "block_index": 7,
+        "category": "prohibited"
+      },
+      "rule_ids": [
+        "DOC001-R003"
+      ]
+    },
+    {
+      "chunk_id": "DOC001-C0007",
+      "text": "Agent may mention the 7-day return policy if the customer asks about returns.",
+      "context": "Telecalling Policy (synthetic) v1.0 | 2. Pricing",
+      "embedding_input": "Telecalling Policy (synthetic) v1.0 | 2. Pricing\nAgent may mention the 7-day return policy if the customer asks about returns.",
+      "metadata": {
+        "company_id": "COMP001",
+        "document_id": "DOC001",
+        "document_name": "Telecalling Policy (synthetic)",
+        "version": "1.0",
+        "effective_date": "2026-01-01",
+        "section": "2. Pricing",
+        "page": null,
+        "block_index": 8,
+        "category": "optional"
+      },
+      "rule_ids": [
+        "DOC001-R004"
+      ]
+    },
+    {
+      "chunk_id": "DOC001-C0008",
+      "text": "If the customer asks for a refund, the agent must explain the 7-day return policy before taking any action.",
+      "context": "Telecalling Policy (synthetic) v1.0 | 3. Refunds",
+      "embedding_input": "Telecalling Policy (synthetic) v1.0 | 3. Refunds\nIf the customer asks for a refund, the agent must explain the 7-day return policy before taking any action.",
+      "metadata": {
+        "company_id": "COMP001",
+        "document_id": "DOC001",
+        "document_name": "Telecalling Policy (synthetic)",
+        "version": "1.0",
+        "effective_date": "2026-01-01",
+        "section": "3. Refunds",
+        "page": null,
+        "block_index": 10,
+        "category": "mandatory"
+      },
+      "rule_ids": [
+        "DOC001-R005"
+      ]
+    }
+  ],
+  "warnings": []
+}

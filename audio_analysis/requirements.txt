@@ -1,0 +1,17 @@
+# Core (Submodule B + pipeline) - works with just these
+numpy
+scipy
+soundfile            # optional; ffmpeg on PATH is the fallback for mp3/etc.
+# Service layer
+fastapi
+uvicorn[standard]
+pydantic>=2
+sqlalchemy>=2
+psycopg2-binary
+celery
+redis
+PyJWT
+# Emotion backends (install ONE after checking Python 3.12 wheels + license; heavy)
+# funasr modelscope torch torchaudio      # emotion2vec
+# speechbrain torch torchaudio            # IEMOCAP baseline
+# silero-vad                              # optional upstream-quality VAD

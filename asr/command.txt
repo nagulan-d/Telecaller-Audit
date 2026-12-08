@@ -1,0 +1,8 @@
+Convert it to WAV:
+
+ffmpeg -i "C:\Users\nagul\Downloads\WhatsApp Ptt 2026-11-28 at 7.12.37 PM.ogg" -ar 16000 -ac 1 -c:a pcm_s16le tamil_test.wav
+
+Run transcription
+
+uv run python -m kili.infer.onnx_run --dir kili/onnx --precision fp32 tamil_test.wav --timestamps
+

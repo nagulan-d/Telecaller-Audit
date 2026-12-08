@@ -1,0 +1,7 @@
+#️⃣frontend
+cd C:\Users\nagul\Desktop\telecaller_audit\dashboard
+Set-Content .env 'VITE_API_BASE_URL=http://localhost:8000'
+npm run dev
+
+#️⃣backend
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
