@@ -154,11 +154,28 @@ def test_diarization_reuses_results_for_identical_audio(monkeypatch, tmp_path):
     expected = {
         "status": "completed",
         "model": diarization_adapter.MODEL_ID,
-        "speakers": [{"speaker_id": "SPEAKER_00", "role": "telecaller", "speaking_seconds": 1.0, "turns": 1}],
-        "segments": [{"start": 0.0, "end": 1.0, "speaker": "SPEAKER_00"}],
+        "speakers": [
+            {"speaker_id": "SPEAKER_00", "role": "customer", "speaking_seconds": 1.0, "turns": 1},
+            {"speaker_id": "SPEAKER_01", "role": "telecaller", "speaking_seconds": 1.0, "turns": 1},
+        ],
+        "segments": [
+            {"start": 0.0, "end": 1.0, "speaker": "SPEAKER_00"},
+            {"start": 1.0, "end": 2.0, "speaker": "SPEAKER_01"},
+        ],
     }
     fingerprint = result_cache.file_fingerprint(recording)
-    result_cache.save_result("diarization", "pyannote:test", fingerprint, expected)
+    result_cache.save_result(
+        "diarization",
+        "pyannote:test",
+        fingerprint,
+        {
+            **expected,
+            "speakers": [
+                {**expected["speakers"][0], "role": "telecaller"},
+                {**expected["speakers"][1], "role": "customer"},
+            ],
+        },
+    )
     monkeypatch.setattr(
         diarization_adapter,
         "_pyannote_available",
@@ -178,7 +195,10 @@ def test_diarization_reuses_results_only_for_identical_audio(monkeypatch, tmp_pa
         json.dumps({
             "model": diarization_adapter.MODEL_ID,
             "audio_file": source.name,
-            "segments": [{"start": 0.0, "end": 1.0, "duration": 1.0, "speaker": "SPEAKER_00"}],
+            "segments": [
+                {"start": 0.0, "end": 1.0, "duration": 1.0, "speaker": "SPEAKER_00"},
+                {"start": 1.0, "end": 2.0, "duration": 1.0, "speaker": "SPEAKER_01"},
+            ],
         }),
         encoding="utf-8",
     )
@@ -189,8 +209,10 @@ def test_diarization_reuses_results_only_for_identical_audio(monkeypatch, tmp_pa
     result = diarization_adapter.diarize_audio(tmp_path / "uploaded.mpeg")
 
     assert result["status"] == "completed"
-    assert result["speakers"][0]["speaker_id"] == "SPEAKER_00"
-    assert result["speakers"][0]["role"] == "telecaller"
+    assert [(speaker["speaker_id"], speaker["role"]) for speaker in result["speakers"]] == [
+        ("SPEAKER_00", "customer"),
+        ("SPEAKER_01", "telecaller"),
+    ]
     assert result["segments"][0]["speaker"] == "SPEAKER_00"
     monkeypatch.setattr(
         diarization_adapter,

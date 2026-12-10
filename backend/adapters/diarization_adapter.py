@@ -18,6 +18,19 @@ CACHED_RESULT_PATH = Path(__file__).resolve().parents[2] / "diarization" / "outp
 _LOGGER = logging.getLogger(__name__)
 
 
+def _assign_speaker_roles(speakers: List[Dict[str, Any]]) -> None:
+    for index, speaker in enumerate(speakers):
+        speaker_id = str(speaker.get("speaker_id", "")).upper()
+        if speaker_id == "SPEAKER_01":
+            speaker["role"] = "telecaller"
+        elif speaker_id == "SPEAKER_00":
+            speaker["role"] = "customer"
+        elif index == 0:
+            speaker["role"] = "telecaller"
+        elif index == 1:
+            speaker["role"] = "customer"
+
+
 def _cached_model_path() -> Path | None:
     configured = os.getenv("PYANNOTE_MODEL_DIR")
     if configured:
@@ -115,10 +128,7 @@ def _matching_cached_result(audio_path: Path) -> Dict[str, Any] | None:
         stats["turns"] += 1
 
     speakers = [speaker_totals[speaker_id] for speaker_id in speaker_order]
-    if speakers:
-        speakers[0]["role"] = "telecaller"
-    if len(speakers) > 1:
-        speakers[1]["role"] = "customer"
+    _assign_speaker_roles(speakers)
     return {
         "status": "completed",
         "model": cached.get("model", MODEL_ID),
@@ -167,6 +177,7 @@ def diarize_audio(audio_path: Path, num_speakers: int = 2) -> Dict[str, Any]:
         cached_result = result_cache.load_result("diarization", cache_model, fingerprint)
         if cached_result:
             _LOGGER.info("Reusing diarization output for identical audio %s", audio_path.name)
+            _assign_speaker_roles(cached_result.get("speakers", []))
             return cached_result
 
     try:
@@ -231,12 +242,8 @@ def diarize_audio(audio_path: Path, num_speakers: int = 2) -> Dict[str, Any]:
             st["speaking_seconds"] = round(st["speaking_seconds"] + dur, 3)
             st["turns"] += 1
 
-        # Heuristic role assignment: first speaker is often telecaller if 2 speakers
         ordered = [speaker_stats[speaker_id] for speaker_id in speaker_order]
-        if len(ordered) >= 1:
-            ordered[0]["role"] = "telecaller"
-        if len(ordered) >= 2:
-            ordered[1]["role"] = "customer"
+        _assign_speaker_roles(ordered)
 
         result = {
             "status": "completed",
