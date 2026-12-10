@@ -212,23 +212,39 @@ def diarize_audio(audio_path: Path, num_speakers: int = 2) -> Dict[str, Any]:
         import soundfile as sf
         import torch
         from pyannote.audio import Pipeline
+        from pyannote.audio.pipelines import SpeakerDiarization
+        from pyannote.audio.pipelines.speaker_diarization import DiarizeOutput
+        from pyannote.core import Annotation
 
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         if local_model:
             pipeline = Pipeline.from_pretrained(str(local_model))
         else:
             pipeline = Pipeline.from_pretrained(MODEL_ID, token=token)
+        if pipeline is None:
+            raise RuntimeError(f"Failed to load the pyannote pipeline: {MODEL_ID}")
+        if not isinstance(pipeline, SpeakerDiarization):
+            raise TypeError(f"Unexpected pipeline type: {type(pipeline).__name__}")
         pipeline.to(device)
 
         audio, sample_rate = sf.read(str(audio_path), dtype="float32", always_2d=True)
         waveform = torch.from_numpy(audio.T.copy())
-        result = pipeline({"waveform": waveform, "sample_rate": sample_rate}, num_speakers=num_speakers)
-        annotation = result.speaker_diarization
+        result = pipeline.apply(
+            {"waveform": waveform, "sample_rate": sample_rate},
+            num_speakers=num_speakers,
+        )
+        annotation = result.speaker_diarization if isinstance(result, DiarizeOutput) else result
+        if not isinstance(annotation, Annotation):
+            raise TypeError(f"Unexpected diarization output type: {type(annotation).__name__}")
 
         segments: List[Dict[str, Any]] = []
         speaker_stats: Dict[str, Dict[str, Any]] = {}
         speaker_order: List[str] = []
-        for turn, _, speaker in annotation.itertracks(yield_label=True):
+        for track in annotation.itertracks(yield_label=True):
+            if len(track) != 3:
+                raise RuntimeError("Diarization track is missing its speaker label.")
+            turn, _, label = track
+            speaker = str(label)
             dur = round(float(turn.end - turn.start), 3)
             segments.append({
                 "start": round(float(turn.start), 3),
